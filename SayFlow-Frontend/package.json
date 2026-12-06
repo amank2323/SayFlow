@@ -5,6 +5,7 @@
   "type": "module",
   "main": "src/electron/main",
   "scripts": {
+    "dev": "node src/electron/dev.js",
     "dev:react": "vite",
     "dev:electron": "electron .",
     "build": "vite build",
