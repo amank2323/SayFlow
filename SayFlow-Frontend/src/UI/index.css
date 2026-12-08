@@ -1,6 +1,70 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 html, body, #root {
   height: 100%;
   margin: 0;
+  background-color: #dce3ee;
+  color: #0f172a;
+  -webkit-font-smoothing: antialiased;
+}
+
+html.dark, html.dark body, html.dark #root {
+  background-color: #090b11;
+  color: #e2e8f0;
+}
+
+@keyframes sf-view-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sf-view-enter {
+  animation: sf-view-enter 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.sf-scroll-smooth {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sf-view-enter {
+    animation: none !important;
+  }
+  .sf-scroll-smooth {
+    scroll-behavior: auto;
+  }
+}
+
+/* Subtle adaptive scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(71, 85, 105, 0.32);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(71, 85, 105, 0.5);
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.2);
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.35);
 }
